@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-iso3166-tur
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.turmarketentrycompliance.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-iso3166-tur")
+  (:iri-base "https://itonami.cloud/ns/tur-market-entry-compliance#")
+
+  (class :tur-market-entry-compliance/ComplianceRegistryEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:tur-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :tur-market-entry-compliance/entityId)
+    (:required [:tur-market-entry-compliance/entityId :tur-market-entry-compliance/vknNumber :tur-market-entry-compliance/vknVerified :tur-market-entry-compliance/entityMissingFlag :tur-market-entry-compliance/registrationTimestamp :tur-market-entry-compliance/iso3166Code :tur-market-entry-compliance/statuteId])
+    (:invariant "Every ComplianceRegistryEntry must have a non-empty vknNumber and iso3166Code equal to TUR; vknVerified must be false until explicitly verif")
+    (:meaning "governed-entity"))
+
+  (class :tur-market-entry-compliance/MarketEntryPhase
+    (:extends [:kotoba/Resource])
+    (:implements [:tur-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :tur-market-entry-compliance/phaseId)
+    (:required [:tur-market-entry-compliance/phaseId :tur-market-entry-compliance/phaseName :tur-market-entry-compliance/phaseOrder :tur-market-entry-compliance/phaseStatus :tur-market-entry-compliance/activatedAt :tur-market-entry-compliance/completedAt :tur-market-entry-compliance/entityId])
+    (:invariant "Phases must be ordered sequentially by phaseOrder; a phase cannot be completed before its activatedAt timestamp is set.")
+    (:meaning "lifecycle-state"))
+
+  (class :tur-market-entry-compliance/RegionalCultureItem
+    (:extends [:kotoba/Resource])
+    (:implements [:tur-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :tur-market-entry-compliance/cultureItemId)
+    (:required [:tur-market-entry-compliance/cultureItemId :tur-market-entry-compliance/itemName :tur-market-entry-compliance/itemCategory :tur-market-entry-compliance/sourceUrl :tur-market-entry-compliance/retrievedAt :tur-market-entry-compliance/summaryText])
+    (:invariant "Every RegionalCultureItem must have a sourceUrl and retrievedAt timestamp; summaryText must only state what the cited source confirms — no f")
+    (:meaning "provenance-catalog-entry"))
+
+  (class :tur-market-entry-compliance/StatuteRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:tur-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :tur-market-entry-compliance/statuteId)
+    (:required [:tur-market-entry-compliance/statuteId :tur-market-entry-compliance/statuteName :tur-market-entry-compliance/statuteCategory :tur-market-entry-compliance/sourceUrl :tur-market-entry-compliance/retrievedAt :tur-market-entry-compliance/effectiveDate :tur-market-entry-compliance/cultureItemId])
+    (:invariant "Every StatuteRecord must cite a sourceUrl with a retrievedAt timestamp; effectiveDate must not be null for enacted statutes.")
+    (:meaning "legal-reference"))
+
+  (class :tur-market-entry-compliance/GovernanceDirective
+    (:extends [:kotoba/Resource])
+    (:implements [:tur-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :tur-market-entry-compliance/directiveId)
+    (:required [:tur-market-entry-compliance/directiveId :tur-market-entry-compliance/directiveType :tur-market-entry-compliance/directiveReason :tur-market-entry-compliance/issuedAt :tur-market-entry-compliance/isActive :tur-market-entry-compliance/phaseId])
+    (:invariant "A GovernanceDirective must have a directiveType and directiveReason; isActive must default to true upon issuance.")
+    (:meaning "governance-control"))
+
+  (class :tur-market-entry-compliance/AuditLedgerRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:tur-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :tur-market-entry-compliance/ledgerEntryId)
+    (:required [:tur-market-entry-compliance/ledgerEntryId :tur-market-entry-compliance/actionType :tur-market-entry-compliance/actorId :tur-market-entry-compliance/occurredAt :tur-market-entry-compliance/payloadHash :tur-market-entry-compliance/verified :tur-market-entry-compliance/directiveId])
+    (:invariant "AuditLedgerRecord entries are append-only; once written, occurredAt, actionType, and payloadHash must never be modified.")
+    (:meaning "immutable-trail"))
+
+  (relation :tur-market-entry-compliance/complianceRegistryEntryHasPhase
+    (:from :tur-market-entry-compliance/ComplianceRegistryEntry)
+    (:to :tur-market-entry-compliance/MarketEntryPhase)
+    (:foreign-key :tur-market-entry-compliance/entityId))
+
+  (relation :tur-market-entry-compliance/marketEntryPhaseGovernedByDirective
+    (:from :tur-market-entry-compliance/MarketEntryPhase)
+    (:to :tur-market-entry-compliance/GovernanceDirective)
+    (:foreign-key :tur-market-entry-compliance/phaseId))
+
+  (relation :tur-market-entry-compliance/regionalCultureItemCitesStatute
+    (:from :tur-market-entry-compliance/RegionalCultureItem)
+    (:to :tur-market-entry-compliance/StatuteRecord)
+    (:foreign-key :tur-market-entry-compliance/cultureItemId))
+
+  (relation :tur-market-entry-compliance/governanceDirectiveTriggersAudit
+    (:from :tur-market-entry-compliance/GovernanceDirective)
+    (:to :tur-market-entry-compliance/AuditLedgerRecord)
+    (:foreign-key :tur-market-entry-compliance/directiveId))
+
+  (relation :tur-market-entry-compliance/complianceRegistryEntryReferencedByStatute
+    (:from :tur-market-entry-compliance/StatuteRecord)
+    (:to :tur-market-entry-compliance/ComplianceRegistryEntry)
+    (:foreign-key :tur-market-entry-compliance/statuteId))
+
+  (action :tur-market-entry-compliance/verify-vkn-registry-entry
+    (:target :tur-market-entry-compliance/ComplianceRegistryEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Verify the VKN number of a compliance registry entry against official Turkish tax records and update the vknVerified flag."))
+
+  (action :tur-market-entry-compliance/advance-market-entry-phase
+    (:target :tur-market-entry-compliance/MarketEntryPhase)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Transition a market-entry phase from active to completed and activate the next phase in the pipeline."))
+
+  (action :tur-market-entry-compliance/register-culture-catalog-item
+    (:target :tur-market-entry-compliance/RegionalCultureItem)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Add a new regional-culture catalog item with mandatory source URL and retrieval timestamp, enforcing the no-fabrication invariant."))
+
+  (action :tur-market-entry-compliance/issue-governance-directive
+    (:target :tur-market-entry-compliance/GovernanceDirective)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Issue a governance directive to block, allow, escalate, or annotate a market-entry phase or registry entry."))
+
+  (action :tur-market-entry-compliance/append-audit-ledger-entry
+    (:target :tur-market-entry-compliance/AuditLedgerRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Append an immutable audit trail entry recording a state transition or data mutation with payload hash verification."))
+
+  (action :tur-market-entry-compliance/flag-entity-missing
+    (:target :tur-market-entry-compliance/ComplianceRegistryEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Flag a compliance registry entry as having a missing entity record in official registries, triggering the tr-entity-missing taxonomy."))
+
+)
