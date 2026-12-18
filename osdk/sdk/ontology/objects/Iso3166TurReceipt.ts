@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { GovernanceDirective } from './GovernanceDirective.js';
+import type { Iso3166TurSchemeEntry } from './Iso3166TurSchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,51 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace AuditLedgerRecord {
+export namespace Iso3166TurReceipt {
   export type PropertyKeys =
-    | 'actionType'
-    | 'actorId'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'directiveId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'ledgerEntryId'
-    | 'occurredAt'
-    | 'payloadHash'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
     | 'validationDigest'
-    | 'verified';
+    | 'verifiedAt';
 
   export interface Links {
-    readonly triggeringDirective: $SingleLinkAccessor<GovernanceDirective>;
+    readonly schemeEntry: $SingleLinkAccessor<Iso3166TurSchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ActionType'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly actionType: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ActorId'
-     */
-    readonly actorId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DirectiveId'
-     */
-    readonly directiveId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -81,21 +70,39 @@ export namespace AuditLedgerRecord {
     /**
      *   property status: active
      *
-     *   display name: 'LedgerEntryId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly ledgerEntryId: $PropType['string'];
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OccurredAt'
+     *   display name: 'ReceiptId'
      */
-    readonly occurredAt: $PropType['timestamp'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'PayloadHash'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly payloadHash: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RootCid'
+     */
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -111,41 +118,41 @@ export namespace AuditLedgerRecord {
     /**
      *   property status: active
      *
-     *   display name: 'Verified'
+     *   display name: 'VerifiedAt'
      */
-    readonly verified: $PropType['boolean'] | undefined;
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<AuditLedgerRecord, AuditLedgerRecord.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Iso3166TurReceipt, Iso3166TurReceipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof AuditLedgerRecord.Props = keyof AuditLedgerRecord.Props,
-  > = $Osdk.Instance<AuditLedgerRecord, OPTIONS, K>;
+    K extends keyof Iso3166TurReceipt.Props = keyof Iso3166TurReceipt.Props,
+  > = $Osdk.Instance<Iso3166TurReceipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof AuditLedgerRecord.Props = keyof AuditLedgerRecord.Props,
+    K extends keyof Iso3166TurReceipt.Props = keyof Iso3166TurReceipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface AuditLedgerRecord extends $ObjectTypeDefinition {
+export interface Iso3166TurReceipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'AuditLedgerRecord';
-  primaryKeyApiName: 'ledgerEntryId';
+  apiName: 'Iso3166TurReceipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: AuditLedgerRecord.ObjectSet;
-    props: AuditLedgerRecord.Props;
-    linksType: AuditLedgerRecord.Links;
-    strictProps: AuditLedgerRecord.StrictProps;
-    requiredProps: 'ledgerEntryId';
-    apiName: 'AuditLedgerRecord';
-    description: 'An immutable audit trail entry recording state transitions, data mutations, and governance actions within the compliance system.';
-    displayName: 'Audit Ledger Record';
+    objectSet: Iso3166TurReceipt.ObjectSet;
+    props: Iso3166TurReceipt.Props;
+    linksType: Iso3166TurReceipt.Links;
+    strictProps: Iso3166TurReceipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Iso3166TurReceipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISO3166-TUR.';
+    displayName: 'ISO3166-TUR Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,42 +160,30 @@ export interface AuditLedgerRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      triggeringDirective: $ObjectMetadata.Link<GovernanceDirective, false>;
+      schemeEntry: $ObjectMetadata.Link<Iso3166TurSchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'ledgerEntryId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ActionType'
+       *   display name: 'CanonicalTargetId'
        */
-      actionType: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ActorId'
-       */
-      actorId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DirectiveId'
-       */
-      directiveId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -210,21 +205,39 @@ export interface AuditLedgerRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LedgerEntryId'
+       *   display name: 'OntologyVerificationState'
        */
-      ledgerEntryId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OccurredAt'
+       *   display name: 'ReceiptId'
        */
-      occurredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PayloadHash'
+       *   display name: 'RepositoryAnchorId'
        */
-      payloadHash: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RootCid'
+       */
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -240,25 +253,25 @@ export interface AuditLedgerRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Verified'
+       *   display name: 'VerifiedAt'
        */
-      verified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.AuditLedgerRecord';
+    rid: 'ri.Iso3166TurReceipt';
     status: 'ACTIVE';
-    titleProperty: 'ledgerEntryId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const AuditLedgerRecord = {
+export const Iso3166TurReceipt = {
   type: 'object',
-  apiName: 'AuditLedgerRecord',
+  apiName: 'Iso3166TurReceipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'ledgerEntryId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.AuditLedgerRecord',
+    rid: 'ri.Iso3166TurReceipt',
   },
-} satisfies AuditLedgerRecord & { internalDoNotUseMetadata: { rid: string } } as AuditLedgerRecord;
+} satisfies Iso3166TurReceipt & { internalDoNotUseMetadata: { rid: string } } as Iso3166TurReceipt;

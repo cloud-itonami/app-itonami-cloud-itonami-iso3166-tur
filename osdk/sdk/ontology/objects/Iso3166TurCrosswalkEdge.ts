@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { RegionalCultureItem } from './RegionalCultureItem.js';
-import type { ComplianceRegistryEntry } from './ComplianceRegistryEntry.js';
+import type { Iso3166TurConceptNode } from './Iso3166TurConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,28 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace StatuteRecord {
+export namespace Iso3166TurCrosswalkEdge {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
-    | 'cultureItemId'
-    | 'effectiveDate'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'retrievedAt'
-    | 'sourceUrl'
-    | 'statuteCategory'
-    | 'statuteId'
-    | 'statuteName'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly citingCultureItem: $SingleLinkAccessor<RegionalCultureItem>;
-    readonly referencedEntries: ComplianceRegistryEntry.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Iso3166TurConceptNode>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -47,15 +58,9 @@ export namespace StatuteRecord {
     /**
      *   property status: active
      *
-     *   display name: 'CultureItemId'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly cultureItemId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EffectiveDate'
-     */
-    readonly effectiveDate: $PropType['timestamp'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -77,33 +82,33 @@ export namespace StatuteRecord {
     /**
      *   property status: active
      *
-     *   display name: 'RetrievedAt'
+     *   display name: 'MappingRelation'
      */
-    readonly retrievedAt: $PropType['timestamp'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SourceUrl'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly sourceUrl: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StatuteCategory'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly statuteCategory: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StatuteId'
+     *   display name: 'TargetConceptCode'
      */
-    readonly statuteId: $PropType['string'];
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StatuteName'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly statuteName: $PropType['string'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -119,35 +124,35 @@ export namespace StatuteRecord {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<StatuteRecord, StatuteRecord.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Iso3166TurCrosswalkEdge, Iso3166TurCrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof StatuteRecord.Props = keyof StatuteRecord.Props,
-  > = $Osdk.Instance<StatuteRecord, OPTIONS, K>;
+    K extends keyof Iso3166TurCrosswalkEdge.Props = keyof Iso3166TurCrosswalkEdge.Props,
+  > = $Osdk.Instance<Iso3166TurCrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof StatuteRecord.Props = keyof StatuteRecord.Props,
+    K extends keyof Iso3166TurCrosswalkEdge.Props = keyof Iso3166TurCrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface StatuteRecord extends $ObjectTypeDefinition {
+export interface Iso3166TurCrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'StatuteRecord';
-  primaryKeyApiName: 'statuteId';
+  apiName: 'Iso3166TurCrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: StatuteRecord.ObjectSet;
-    props: StatuteRecord.Props;
-    linksType: StatuteRecord.Links;
-    strictProps: StatuteRecord.StrictProps;
-    requiredProps: 'statuteId';
-    apiName: 'StatuteRecord';
-    description: 'A legal statute or regulation record in the statute catalog, keyed by uppercase ISO3 code, with provenance discipline matching the culture catalog.';
-    displayName: 'Statute Record';
+    objectSet: Iso3166TurCrosswalkEdge.ObjectSet;
+    props: Iso3166TurCrosswalkEdge.Props;
+    linksType: Iso3166TurCrosswalkEdge.Links;
+    strictProps: Iso3166TurCrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Iso3166TurCrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISO3166-TUR concepts to external registries.';
+    displayName: 'ISO3166-TUR Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,19 +160,30 @@ export interface StatuteRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      citingCultureItem: $ObjectMetadata.Link<RegionalCultureItem, false>;
-      referencedEntries: $ObjectMetadata.Link<ComplianceRegistryEntry, true>;
+      sourceConcept: $ObjectMetadata.Link<Iso3166TurConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'statuteId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -177,15 +193,9 @@ export interface StatuteRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CultureItemId'
+       *   display name: 'CrosswalkEdgeId'
        */
-      cultureItemId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EffectiveDate'
-       */
-      effectiveDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -207,33 +217,33 @@ export interface StatuteRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RetrievedAt'
+       *   display name: 'MappingRelation'
        */
-      retrievedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SourceUrl'
+       *   display name: 'OntologyVerificationState'
        */
-      sourceUrl: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StatuteCategory'
+       *   display name: 'RepositoryAnchorId'
        */
-      statuteCategory: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StatuteId'
+       *   display name: 'TargetConceptCode'
        */
-      statuteId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StatuteName'
+       *   display name: 'TargetSchemeCode'
        */
-      statuteName: $PropertyDef<'string', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -247,21 +257,21 @@ export interface StatuteRecord extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.StatuteRecord';
+    rid: 'ri.Iso3166TurCrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'statuteId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const StatuteRecord = {
+export const Iso3166TurCrosswalkEdge = {
   type: 'object',
-  apiName: 'StatuteRecord',
+  apiName: 'Iso3166TurCrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'statuteId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.StatuteRecord',
+    rid: 'ri.Iso3166TurCrosswalkEdge',
   },
-} satisfies StatuteRecord & { internalDoNotUseMetadata: { rid: string } } as StatuteRecord;
+} satisfies Iso3166TurCrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Iso3166TurCrosswalkEdge;
